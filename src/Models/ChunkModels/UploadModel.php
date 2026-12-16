@@ -17,7 +17,7 @@ use src\Controllers\UpdateController;
 class UploadModel {
 
   const MIME_IMAGE = 'image/*';
-  const MIME_IMAGE_WITH_GD_SUPPORT = 'image/gif|image/jpeg|image/png'; // OcImage supported formats
+  const MIME_IMAGE_WITH_GD_SUPPORT = 'image/gif|image/jpeg|image/png|image/webp'; // OcImage supported formats
   const MIME_AUDIO = 'audio/*';
   const MIME_ANYFILE = 'image/*|audio/*|application/*|video/*|text/*';
   const MIME_TEXT = 'text/*';
@@ -77,7 +77,7 @@ class UploadModel {
       $uploadModel->dialog->title = tr('editCache_fileUploadTitle');                // dialog title
       $uploadModel->setMaxFileSize(OcConfig::getPicMaxSize());                      // max pic size
       $uploadModel->setMaxFileNumber(5);                                            // max 5 pics at once
-      $uploadModel->allowedTypesRegex = UploadModel::MIME_IMAGE;                    // allowed img mime types
+      $uploadModel->allowedTypesRegex = UploadModel::MIME_IMAGE_WITH_GD_SUPPORT;    // allowed img mime types (no SVG etc.)
       $uploadModel->submitUrl = "/picture/uploadPicsAjax/$parentType/$parentId";    // server API to store the files over AJAX
       $uploadModel->setDirs(OcConfig::getPicUploadFolderInDynBaseDir());            // where to store files on server
       return $uploadModel;
