@@ -118,7 +118,7 @@ class BadgePositionsService
         $ids = $this->repository->findBadgePositionIds($belongingQuery);
 
         $hash = uniqid();
-        $dir = OcConfig::getDynFilesPath() . '/';
+        $dir = OcConfig::getDynFilesPath() . 'searchdata/';
         if (! is_dir($dir)) {
             @mkdir($dir, 0777, true);
         }

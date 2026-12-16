@@ -478,9 +478,13 @@ class BadgesService
      * Read all categories (in their configured order) together with their
      * active badges (ordered according to the category's sort direction).
      *
+     * When $userId is given, only badges with a `badge_user` row for that
+     * user and progress above zero are returned.
+     *
      * @return array<int, array<string, mixed>>
+     * @param int|null $userId
      */
-    public function findAllActiveBadgesGroupedByCategory(): array
+    public function findAllActiveBadgesGroupedByCategory(?int $userId = null): array
     {
         $categories = $this->repository->findAllCategories();
         $result = [];
@@ -488,7 +492,8 @@ class BadgesService
         foreach ($categories as $index => $category) {
             $badges = $this->repository->findBadgesByCategory(
                 (int) $category['id'],
-                !empty($category['sort_desc'])
+                !empty($category['sort_desc']),
+                $userId
             );
 
             $result[$index] = [

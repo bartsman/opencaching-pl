@@ -4,6 +4,8 @@
 
 namespace src\Utils\Database\Updates;
 
+use src\Models\OcConfig\OcConfig;
+
 class C111BadgesOwners extends UpdateScript
 {
     public function getProperties()
@@ -26,6 +28,8 @@ class C111BadgesOwners extends UpdateScript
         // The update will be run inside a transaction. It will also run
         // with set_time_limit(0), so don't create any endless loops!
 
+        $charset = OcConfig::instance()->getDbCharset();
+
         // Owner types. translation_key is only a key from lib/languages/en.php.
         $this->db->createTableIfNotExists(
             'badges_owners_types',
@@ -34,7 +38,7 @@ class C111BadgesOwners extends UpdateScript
                 '`translation_key` varchar(255) NOT NULL',
                 'PRIMARY KEY (`id`)',
             ],
-            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => 'utf8mb3']
+            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => $charset]
         );
 
         $this->db->simpleQuery(
@@ -53,7 +57,7 @@ class C111BadgesOwners extends UpdateScript
                 '`position` int(11) NOT NULL DEFAULT 0',
                 'UNIQUE KEY `badge_owner_type` (`id_badge`,`id_owner`,`id_owner_type`)',
             ],
-            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => 'utf8mb3']
+            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => $charset]
         );
 
         // Quick on/off switch for a badge - there is currently no such toggle.
@@ -118,7 +122,7 @@ class C111BadgesOwners extends UpdateScript
                 '`translation_key` varchar(255) NOT NULL',
                 'PRIMARY KEY (`id`)',
             ],
-            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => 'utf8mb3']
+            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => $charset]
         );
 
         $this->db->simpleQuery(
@@ -142,7 +146,7 @@ class C111BadgesOwners extends UpdateScript
                 'PRIMARY KEY (`id_badge`, `language`)',
                 'UNIQUE KEY `badge_language` (`id_badge`, `language`)',
             ],
-            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => 'utf8mb3']
+            ['ENGINE' => 'InnoDB', 'DEFAULT CHARSET' => $charset]
         );
     }
 

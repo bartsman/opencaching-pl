@@ -33,7 +33,7 @@ class MyBadgesController extends ViewBaseController
         }
 
         $progressMap = $this->badgeService->getUserBadgesProgress($userId);
-        $categories = $this->badgeService->findAllActiveBadgesGroupedByCategory();
+        $categories = $this->badgeService->findAllActiveBadgesGroupedByCategory($userId);
 
         $result = [];
         foreach ($categories as $category) {

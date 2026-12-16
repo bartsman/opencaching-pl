@@ -715,7 +715,7 @@
               console.log("upload fail", uploadResult && uploadResult.message);
               return;
             }
-            const newImage = Array.isArray(uploadResult.newFiles) ? uploadResult.newFiles[0] : uploadResult.newFiles;
+            const newImage = this.extractUploadedUrl(uploadResult);
             if (!newImage) {
               return;
             }
@@ -747,6 +747,20 @@
           });
         });
       });
+    }
+    extractUploadedUrl(uploadResult) {
+      var _a;
+      const payload = uploadResult.newFiles;
+      if (typeof payload === "string") {
+        return payload;
+      }
+      if (Array.isArray(payload)) {
+        return (_a = payload[0]) != null ? _a : null;
+      }
+      if (payload && payload.status === "OK" && typeof payload.url === "string") {
+        return payload.url;
+      }
+      return null;
     }
     escapeHtml(value) {
       return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -839,7 +853,7 @@
               console.log("upload fail", uploadResult && uploadResult.message);
               return;
             }
-            const newImage = Array.isArray(uploadResult.newFiles) ? uploadResult.newFiles[0] : uploadResult.newFiles;
+            const newImage = this.extractUploadedUrl(uploadResult);
             if (!newImage) {
               return;
             }
@@ -852,6 +866,20 @@
           });
         });
       });
+    }
+    extractUploadedUrl(uploadResult) {
+      var _a;
+      const payload = uploadResult.newFiles;
+      if (typeof payload === "string") {
+        return payload;
+      }
+      if (Array.isArray(payload)) {
+        return (_a = payload[0]) != null ? _a : null;
+      }
+      if (payload && payload.status === "OK" && typeof payload.url === "string") {
+        return payload.url;
+      }
+      return null;
     }
   };
 

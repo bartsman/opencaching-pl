@@ -94,9 +94,7 @@ export class BadgeImageUploadComponent {
                         console.log('upload fail', uploadResult && uploadResult.message)
                         return
                     }
-                    const newImage = Array.isArray(uploadResult.newFiles)
-                        ? uploadResult.newFiles[0]
-                        : uploadResult.newFiles
+                    const newImage = this.extractUploadedUrl(uploadResult)
                     if (!newImage) {
                         return
                     }
@@ -109,5 +107,19 @@ export class BadgeImageUploadComponent {
                 })
             })
         })
+    }
+
+    private extractUploadedUrl(uploadResult: UploadResult): string | null {
+        const payload = uploadResult.newFiles
+        if (typeof payload === 'string') {
+            return payload
+        }
+        if (Array.isArray(payload)) {
+            return payload[0] ?? null
+        }
+        if (payload && payload.status === 'OK' && typeof payload.url === 'string') {
+            return payload.url
+        }
+        return null
     }
 }

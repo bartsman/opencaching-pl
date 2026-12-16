@@ -275,7 +275,7 @@ class BadgesRepository
         $picture = is_array($row) ? (string) ($row['picture'] ?? '') : '';
 
         $this->db->multiVariableQuery(
-            'UPDATE `badges` SET `picture` = NULL WHERE `id` = :1',
+            'UPDATE `badges` SET `picture` = \'\' WHERE `id` = :1',
             $badgeId
         );
 
@@ -942,14 +942,33 @@ class BadgesRepository
      *
      * Only badges with `active = 1` are returned. The sort direction is taken
      * from the category (`sort_desc`: 0 = ascending, 1 = descending).
+     * When $userId is given, only badges with a `badge_user` row for that
+     * user and progress above zero are returned.
      *
      * @return array<int, array<string, mixed>>
      * @param int $categoryId
      * @param bool $sortDescending
+     * @param int|null $userId
      */
-    public function findBadgesByCategory(int $categoryId, bool $sortDescending = false): array
-    {
+    public function findBadgesByCategory(
+        int $categoryId,
+        bool $sortDescending = false,
+        ?int $userId = null
+    ): array {
         $orderBy = $sortDescending ? 'DESC' : 'ASC';
+        $params = [$categoryId];
+        $userCondition = '';
+
+        if ($userId !== null) {
+            $userCondition = ' AND EXISTS (
+                SELECT 1
+                FROM `badge_user` `bu`
+                WHERE `bu`.`badge_id` = `badges`.`id`
+                  AND `bu`.`user_id` = :2
+                  AND `bu`.`curr_val` > 0
+            )';
+            $params[] = $userId;
+        }
 
         $statement = $this->db->multiVariableQuery(
             'SELECT `id`, `name`, `long_name`, `category_id`, `sequence`,
@@ -958,9 +977,9 @@ class BadgesRepository
                     `active`, `visible_in_map`, `display_restricted`
              FROM `badges`
              WHERE `category_id` = :1
-               AND `active` = 1
+               AND `active` = 1' . $userCondition . '
              ORDER BY `sequence` ' . $orderBy,
-            $categoryId
+            ...$params
         );
 
         return $this->db->dbResultFetchAll($statement);
